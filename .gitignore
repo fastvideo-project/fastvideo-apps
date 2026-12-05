@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+node_modules/
+.next/
+out/
+dist/
+coverage/
+test-results/
+playwright-report/
+.env.local
+.env.*.local
+dreamverse/scripts/ffmpeg-env.sh

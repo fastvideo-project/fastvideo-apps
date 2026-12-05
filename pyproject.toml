@@ -1,0 +1,7 @@
+[tool.uv.workspace]
+members = ["dreamverse", "infinite_livestream"]
+
+[tool.pytest.ini_options]
+markers = [
+    "gpu: requires real GPU + model weights; skip in CI",
+]
