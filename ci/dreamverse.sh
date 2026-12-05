@@ -34,10 +34,10 @@ export PATH="${node_install_dir}/bin:${PATH}"
 node --version
 npm --version
 
-export PYTHONPATH="$(pwd)/apps/dreamverse${PYTHONPATH:+:$PYTHONPATH}"
-pytest apps/dreamverse/dreamverse/tests -q
+export PYTHONPATH="$(pwd)/dreamverse${PYTHONPATH:+:$PYTHONPATH}"
+pytest dreamverse/dreamverse/tests -q
 
-cd apps/dreamverse/web
+cd dreamverse/web
 npm ci
 npm run typecheck
 npm test

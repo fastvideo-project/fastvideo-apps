@@ -41,13 +41,13 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 RUN uv venv --python 3.12 --seed /opt/venv \
     && echo 'source /opt/venv/bin/activate' >> /root/.bashrc
 
-WORKDIR /opt/FastVideo
+WORKDIR /opt/fastvideo-apps
 
-COPY . /opt/FastVideo
+COPY . /opt/fastvideo-apps
 
 RUN --mount=type=cache,target=/opt/uv/cache \
     source /opt/venv/bin/activate \
-    && uv pip install "/opt/FastVideo[dreamverse]"
+    && uv pip install "/opt/fastvideo-apps/dreamverse[server]"
 
 # Standard docker build does not expose GPUs, while fastvideo-kernel/build.sh
 # detects the CUDA architecture with torch at build time. The FastVideo package
@@ -66,7 +66,7 @@ RUN if [[ "${BUILD_DREAMVERSE_UI}" == "1" ]]; then \
         curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
         && apt-get install -y --no-install-recommends nodejs \
         && rm -rf /var/lib/apt/lists/* \
-        && cd /opt/FastVideo/apps/dreamverse/web \
+        && cd /opt/fastvideo-apps/dreamverse/web \
         && npm ci --ignore-scripts \
         && NEXT_OUTPUT_EXPORT=1 npm run build \
         && rm -rf node_modules .next; \
@@ -82,7 +82,7 @@ RUN source /opt/venv/bin/activate \
        SOURCE_DIR=/tmp/ffmpeg-native-src \
        FFMPEG_NATIVE_CC=/usr/bin/gcc \
        FFMPEG_NATIVE_CXX=/usr/bin/g++ \
-       bash /opt/FastVideo/apps/dreamverse/scripts/install_native_ffmpeg.sh
+       bash /opt/fastvideo-apps/dreamverse/scripts/install_native_ffmpeg.sh
 
 # FASTVIDEO_FA4: FA4 (flash_attn.cute) is opt-in; this image installs it via
 # the dreamverse extra and is validated with it, so enable it here.
@@ -99,5 +99,5 @@ EXPOSE 8009
 HEALTHCHECK --interval=30s --timeout=5s --start-period=2700s --retries=3 \
   CMD curl -fsS http://127.0.0.1:8009/healthz || exit 1
 
-ENTRYPOINT ["/opt/FastVideo/apps/dreamverse/docker/docker_entrypoint.sh"]
+ENTRYPOINT ["/opt/fastvideo-apps/dreamverse/docker/docker_entrypoint.sh"]
 CMD ["dreamverse-server", "--host", "0.0.0.0", "--port", "8009"]

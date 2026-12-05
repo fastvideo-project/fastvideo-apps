@@ -8,7 +8,7 @@ if [[ -z "${SLURM_JOB_ID:-}" || -z "${SLURM_STEP_ID:-}" ]]; then
 fi
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-repo_root="$(cd -- "${script_dir}/../../../.." && pwd)"
+repo_root="$(cd -- "${script_dir}/../../.." && pwd)"
 python_bin="${DREAMVERSE_PYTHON:-${repo_root}/.venv/bin/python}"
 if [[ ! -x "${python_bin}" ]]; then
   echo "Set DREAMVERSE_PYTHON to a Python environment with fastvideo[dreamverse] installed." >&2
@@ -21,7 +21,7 @@ export FASTVIDEO_GPU_COUNT="${FASTVIDEO_GPU_COUNT:-${DREAMVERSE_SP_SIZE}}"
 export FASTVIDEO_ENABLE_STARTUP_WARMUP="${FASTVIDEO_ENABLE_STARTUP_WARMUP:-0}"
 export ENABLE_TORCH_COMPILE="${ENABLE_TORCH_COMPILE:-0}"
 export STREAM_MODE="${STREAM_MODE:-av_fmp4}"
-export PYTHONPATH="${repo_root}/apps/dreamverse:${repo_root}${PYTHONPATH:+:${PYTHONPATH}}"
+export PYTHONPATH="${repo_root}/dreamverse${PYTHONPATH:+:${PYTHONPATH}}"
 export PYTHONUNBUFFERED=1
 
 "${python_bin}" - <<'PY'

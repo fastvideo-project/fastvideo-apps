@@ -29,8 +29,17 @@ test = [
 dreamverse-server = "dreamverse.server_entry:cli"
 dreamverse-mock-server = "dreamverse.mock_server:cli"
 
-[tool.uv]
-package = false
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dreamverse*"]
+exclude = ["dreamverse.tests*"]
+
+[tool.setuptools.package-data]
+dreamverse = ["prompts/*.md"]
 
 [tool.pytest.ini_options]
 markers = [

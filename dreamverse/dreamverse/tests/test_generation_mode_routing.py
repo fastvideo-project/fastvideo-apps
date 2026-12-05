@@ -23,7 +23,9 @@ from dreamverse.worker_ipc import UserStepPayload
 @pytest.fixture
 def fastvideo_api(monkeypatch):
     """Use the actual lightweight API schema with only GPU execution replaced."""
-    schema_path = Path(__file__).resolve().parents[4] / "fastvideo/api/schema.py"
+    fv_spec = importlib.util.find_spec("fastvideo")
+    assert fv_spec is not None and fv_spec.submodule_search_locations, "fastvideo must be installed or on PYTHONPATH"
+    schema_path = Path(next(iter(fv_spec.submodule_search_locations))) / "api" / "schema.py"
     spec = importlib.util.spec_from_file_location("dreamverse_test_api_schema", schema_path)
     assert spec is not None and spec.loader is not None
     schema = importlib.util.module_from_spec(spec)

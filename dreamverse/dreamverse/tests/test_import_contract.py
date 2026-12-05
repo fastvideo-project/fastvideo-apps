@@ -54,7 +54,11 @@ def test_dreamverse_server_imports_only_public_fastvideo_surfaces() -> None:
 
 def test_h3_reference_public_export_is_lazy_and_preserves_type_identity() -> None:
     """Only explicit reference usage should load H3's optional GPU dependencies."""
-    repo_root = Path(__file__).resolve().parents[4]
+    import importlib.util
+
+    fv_spec = importlib.util.find_spec("fastvideo")
+    assert fv_spec is not None and fv_spec.submodule_search_locations, "fastvideo must be installed or on PYTHONPATH"
+    repo_root = Path(next(iter(fv_spec.submodule_search_locations))).parent
     # Isolate the import graph: keep the real public API implementation/schema,
     # substituting only the unrelated legacy sampling module and heavy H3 leaf.
     script = r'''

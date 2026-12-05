@@ -101,7 +101,7 @@ def test_config_uses_local_overlay_paths_when_devtools_enabled(monkeypatch, tmp_
     module = _load_config_module()
 
     assert module.DEVTOOLS_ENABLED is True
-    assert module.FRONTEND_ROOT.as_posix().endswith("apps/dreamverse/web")
+    assert module.FRONTEND_ROOT.as_posix().endswith("dreamverse/web")
     assert module.PROMPT_ENHANCE_SYSTEM_PROMPT_PATH.endswith("dreamverse/prompts.local/next_segment_system_prompt.md")
     assert module.PROMPT_ENHANCE_SYSTEM_PROMPT_FALLBACK_PATH.endswith(
         "dreamverse/prompts/next_segment_system_prompt.md")
@@ -110,9 +110,9 @@ def test_config_uses_local_overlay_paths_when_devtools_enabled(monkeypatch, tmp_
     assert module.PROMPT_REWRITE_USER_SYSTEM_PROMPT_FALLBACK_PATH.endswith(
         "dreamverse/prompts/rewrite_user_system_prompt.md")
     assert module.CURATED_PRESETS_FILE_PATH.endswith(
-        "apps/dreamverse/web/prompts.local/selected_ltx2_continuation_story_presets.json")
+        "dreamverse/web/prompts.local/selected_ltx2_continuation_story_presets.json")
     assert module.CURATED_PRESETS_FALLBACK_FILE_PATH.endswith(
-        "apps/dreamverse/web/prompts/selected_ltx2_continuation_story_presets.json")
+        "dreamverse/web/prompts/selected_ltx2_continuation_story_presets.json")
     assert module.FRONTEND_STATIC_DIR_CANDIDATES[:2] == (
         str(module.FRONTEND_ROOT / "out"),
         str(module.FRONTEND_ROOT / "dist"),
@@ -124,8 +124,8 @@ def test_config_includes_docker_checkout_static_frontend_candidates(monkeypatch)
 
     module = _load_config_module()
 
-    assert "/opt/FastVideo/apps/dreamverse/web/out" in module.FRONTEND_STATIC_DIR_CANDIDATES
-    assert "/opt/FastVideo/apps/dreamverse/web/dist" in module.FRONTEND_STATIC_DIR_CANDIDATES
+    assert "/opt/fastvideo-apps/dreamverse/web/out" in module.FRONTEND_STATIC_DIR_CANDIDATES
+    assert "/opt/fastvideo-apps/dreamverse/web/dist" in module.FRONTEND_STATIC_DIR_CANDIDATES
 
 
 def test_config_enables_prompt_safety_when_requested(monkeypatch):

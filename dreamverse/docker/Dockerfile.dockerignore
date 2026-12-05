@@ -13,17 +13,17 @@
 .ruff_cache/
 .cache/
 
-apps/dreamverse/web/node_modules/
-apps/dreamverse/web/.next/
-apps/dreamverse/web/out/
-apps/dreamverse/web/dist/
-apps/dreamverse/web/test-results/
-apps/dreamverse/web/playwright-report/
+dreamverse/web/node_modules/
+dreamverse/web/.next/
+dreamverse/web/out/
+dreamverse/web/dist/
+dreamverse/web/test-results/
+dreamverse/web/playwright-report/
 
-apps/dreamverse/outputs/
-apps/dreamverse/dreamverse/outputs/
-apps/dreamverse/dreamverse/prompts.local/
-apps/dreamverse/logs/
+dreamverse/outputs/
+dreamverse/dreamverse/outputs/
+dreamverse/dreamverse/prompts.local/
+dreamverse/logs/
 outputs/
 outputs_video/
 quality_check_outputs/

@@ -60,7 +60,7 @@ list_port_pids() {
 }
 
 if [[ "${1:-}" == "--stop" ]]; then
-  for pat in 'apps/dreamverse/dreamverse/main.py' 'dreamverse-server --host 0.0.0.0 --port' 'next dev --port' 'next-server (v'; do
+  for pat in 'dreamverse/dreamverse/main.py' 'dreamverse-server --host 0.0.0.0 --port' 'next dev --port' 'next-server (v'; do
     terminate_pattern "${pat}"
   done
   if [[ -n "${2:-}" ]] && [[ "${2}" =~ ^[0-9]+$ ]]; then
@@ -174,8 +174,8 @@ LOG_DIR="${DREAMVERSE_LOG_DIR:-/tmp/opencode/dreamverse-deploy}"
 
 bail() { echo "error: $*" >&2; exit 3; }
 
-[[ -d "${REPO_ROOT}/apps/dreamverse" ]] \
-  || bail "REPO_ROOT '${REPO_ROOT}' does not contain apps/dreamverse/. Are you on a migration branch?"
+[[ -d "${REPO_ROOT}/dreamverse" ]] \
+  || bail "REPO_ROOT '${REPO_ROOT}' does not contain dreamverse/. Are you on a migration branch?"
 DREAMVERSE_SERVER="$(command -v dreamverse-server 2>/dev/null || true)"
 [[ -n "${DREAMVERSE_SERVER}" ]] && [[ -x "${DREAMVERSE_SERVER}" ]] \
   || bail "dreamverse-server not executable or not in PATH (run: uv pip install -e \".[dreamverse]\")"
@@ -215,7 +215,7 @@ if [[ -x "${NATIVE_FFMPEG_BIN}" ]]; then
   if [[ "${NVENC}" == "true" ]]; then
     encoder_list="$("${NATIVE_FFMPEG_BIN}" -hide_banner -encoders 2>/dev/null || true)"
     if [[ "${encoder_list}" != *h264_nvenc* ]]; then
-      bail "--nvenc requested but ${NATIVE_FFMPEG_BIN} was not built with NVENC. Rebuild: bash apps/dreamverse/scripts/install_native_ffmpeg.sh (with ENABLE_NVENC=1, the default)"
+      bail "--nvenc requested but ${NATIVE_FFMPEG_BIN} was not built with NVENC. Rebuild: bash dreamverse/scripts/install_native_ffmpeg.sh (with ENABLE_NVENC=1, the default)"
     fi
     if ! "${NATIVE_FFMPEG_BIN}" -hide_banner -loglevel error -y \
             -f lavfi -i 'color=red:size=64x64:rate=24:duration=0.2' \
@@ -225,10 +225,10 @@ if [[ -x "${NATIVE_FFMPEG_BIN}" ]]; then
   fi
   echo "        native ffmpeg: ${NATIVE_FFMPEG_BIN} (codec=${NATIVE_VIDEO_CODEC})"
 elif [[ "${REQUIRE_NATIVE_FFMPEG}" == "true" ]] || [[ "${NVENC}" == "true" ]]; then
-  bail "${NATIVE_FFMPEG_BIN} missing (required by --nvenc or DREAMVERSE_REQUIRE_NATIVE_FFMPEG=true). Run: bash apps/dreamverse/scripts/install_native_ffmpeg.sh"
+  bail "${NATIVE_FFMPEG_BIN} missing (required by --nvenc or DREAMVERSE_REQUIRE_NATIVE_FFMPEG=true). Run: bash dreamverse/scripts/install_native_ffmpeg.sh"
 else
   echo "warn: ${NATIVE_FFMPEG_BIN} missing — backend will fall back to system ffmpeg (\$(command -v ffmpeg))." >&2
-  echo "      Build native ffmpeg with: bash apps/dreamverse/scripts/install_native_ffmpeg.sh" >&2
+  echo "      Build native ffmpeg with: bash dreamverse/scripts/install_native_ffmpeg.sh" >&2
 fi
 echo "        python:        ${CONDA_ENV_PYTHON}"
 
@@ -384,7 +384,7 @@ if [[ "${FRONTEND_PORT}" != "5274" ]]; then
 fi
 
 setsid bash -c "
-  cd \"${REPO_ROOT}/apps/dreamverse/web\"
+  cd \"${REPO_ROOT}/dreamverse/web\"
   export NEXT_PUBLIC_INCLUDE_DEVTOOLS=1
   export BACKEND_URL=http://127.0.0.1:${BACKEND_PORT}
   export BACKEND_HOST=127.0.0.1
@@ -451,7 +451,7 @@ cat <<SUMMARY
 
   Stop      : ./.agents/skills/dreamverse-deploy/scripts/dreamverse-deploy.sh --stop
 
-  E2E       : cd apps/dreamverse/web && \\
+  E2E       : cd dreamverse/web && \\
                 PLAYWRIGHT_SKIP_WEBSERVER=1 \\
                 BACKEND_URL=http://127.0.0.1:${BACKEND_PORT} \\
                 PLAYWRIGHT_BASE_URL=http://127.0.0.1:${FRONTEND_PORT} \\

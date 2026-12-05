@@ -32,8 +32,9 @@ def _resolve_frontend_root() -> Path:
 def _resolve_frontend_static_dir_candidates() -> tuple[str, ...]:
     roots = (
         FRONTEND_ROOT,
-        Path.cwd() / "apps/dreamverse/web",
+        Path.cwd() / "dreamverse/web",
         Path.cwd() / "web",
+        Path("/opt/fastvideo-apps/dreamverse/web"),
         Path("/opt/FastVideo/apps/dreamverse/web"),
     )
     candidates: list[str] = []
