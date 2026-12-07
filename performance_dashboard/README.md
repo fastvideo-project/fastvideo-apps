@@ -45,8 +45,8 @@ python -m fastvideo.performance_dashboard --host 127.0.0.1 --port 8000 --reload
 Run the React dev server:
 
 ```bash
-npm ci --prefix apps/performance_dashboard/frontend
-npm run dev --prefix apps/performance_dashboard/frontend
+npm ci --prefix performance_dashboard/frontend
+npm run dev --prefix performance_dashboard/frontend
 ```
 
 Open `http://127.0.0.1:5173`. Vite proxies `/api/*` to the FastAPI server on
@@ -57,14 +57,16 @@ port 8000.
 From the repository root, build the frontend:
 
 ```bash
-npm ci --prefix apps/performance_dashboard/frontend
-npm run build --prefix apps/performance_dashboard/frontend
+npm ci --prefix performance_dashboard/frontend
+npm run build --prefix performance_dashboard/frontend
 ```
 
 Serve API and built frontend from one FastAPI process:
 
 ```bash
-python -m fastvideo.performance_dashboard --host 127.0.0.1 --port 8000
+python -m fastvideo.performance_dashboard \
+  --host 127.0.0.1 --port 8000 \
+  --frontend-dist performance_dashboard/frontend/dist
 ```
 
 Open `http://127.0.0.1:8000` to check that the UI loads. To expose it with ngrok:
